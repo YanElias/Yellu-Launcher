@@ -123,13 +123,5 @@ pkill -f 'python backend/main.py' || true
 
 - `version.json` faltando: defina `YELLU_GAME_DIR` para apontar para o diretório contendo `version.json` ou execute `backend/downloader.py` para instalar uma versão.
 
-Se quiser, posso commitar estas docs e abrir um PR com o CI já configurado.
-
-Próximos passos que posso ajudar a executar
------------------------------------------
-- Gerar um `tauri.conf.json` de exemplo e scripts de build (incluir PyInstaller step).
-- Gerar `package.json` e ajustes para pipeline de build.
-- Remover hardcoded `MINESKIN_API_KEY` e ler via variável de ambiente.
-
 --
 Atualizado: README com instruções e guia de empacotamento.
