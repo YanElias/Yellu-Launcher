@@ -1,0 +1,34 @@
+{
+  "package": {
+    "productName": "Yellu Launcher",
+    "version": "0.2.0"
+  },
+  "tauri": {
+    "bundle": {
+      "identifier": "com.yellu.launcher",
+      "resources": [
+        "src-tauri/target/yellu-backend",
+        "src-tauri/target/yellu-backend.exe"
+      ]
+    },
+    "security": {
+      "csp": null
+    },
+    "updater": {
+      "active": false
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "Yellu Launcher",
+        "resizable": true
+      }
+    ]
+  },
+  "build": {
+    "beforeDevCommand": "npm run build:frontend",
+    "beforeBuildCommand": "npm run build:frontend",
+    "devPath": "http://127.0.0.1:8765",
+    "distDir": "../dist"
+  }
+}

@@ -1,0 +1,52 @@
+name: Build backend and Tauri
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+
+      - name: Build backend
+        run: |
+          ./build-backend.sh
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Rust (for Tauri)
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+
+      - name: Install frontend deps
+        run: |
+          npm ci
+
+      - name: Build frontend
+        run: |
+          npm run build:frontend
+
+      - name: Build Tauri bundle (Linux)
+        env:
+          TAURI_PLATFORM: linux
+        run: |
+          npx tauri build

@@ -1,0 +1,652 @@
+ html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Yellu Launcher</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="brand">
+<div class="brand-mark"><img src="assets/icon.png" alt="Yellu"></div>
+<div class="brand-text"><strong>Yellu</strong><span>Launcher</span></div>
+</div>
+
+<!-- Easter egg: shift-click the brand to open a hidden link -->
+<script>
+document.addEventListener('DOMContentLoaded', ()=>{
+    const brand = document.querySelector('.brand-mark img');
+    if (!brand) return;
+    brand.addEventListener('click', (e)=>{
+        if (e.shiftKey) {
+            // abrir rickroll em nova janela para quem 'fuchica'
+            window.open('https://www.youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+        }
+    });
+});
+</script>
+
+<nav class="navigation">
+<button class="nav-button active" data-page="play"><span class="material-symbols-rounded">play_arrow</span><span>Jogar</span></button>
+<button class="nav-button" data-page="instances"><span class="material-symbols-rounded">view_list</span><span>Instâncias</span></button>
+<button class="nav-button" data-page="mods"><span class="material-symbols-rounded">extension</span><span>Mods</span></button>
+</nav>
+
+<div class="sidebar-bottom">
+
+<button class="profile-mini" data-page="profile">
+<div class="player-head" id="playerHead"><span class="material-symbols-rounded">person</span></div>
+<div class="profile-mini-info"><strong id="miniUsername">YelluPlayer</strong><span>Perfil</span></div>
+<span class="material-symbols-rounded profile-arrow">chevron_right</span>
+</button>
+
+<button class="settings-mini" data-page="settings">
+<span class="material-symbols-rounded">settings</span><span>Configurações</span>
+
+        <label class="form-label" style="margin-top:8px;">
+            <input id="createWithoutInstall" type="checkbox"> Criar sem instalar (instância personalizada)
+        </label>
+</button>
+
+<div class="launcher-version">Yellu Launcher <span>v0.2.0</span></div>
+</div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<header class="topbar">
+<div>
+<span id="pageTitle" class="page-title">Jogar</span>
+<span id="pageSubtitle" class="page-subtitle">Inicie o Minecraft</span>
+</div>
+<div class="topbar-right">
+<button class="icon-button" title="Notificações">
+<span class="material-symbols-rounded">notifications</span>
+<span class="notification-dot"></span>
+</button>
+</div>
+</header>
+
+<div class="content">
+
+<!-- JOGAR -->
+<section id="play" class="page active">
+<div class="home-container">
+
+<div class="hero">
+<img src="assets/banner.png" class="hero-image" alt="Yellu Launcher">
+<div class="hero-overlay">
+<div>
+<span class="hero-label">YELLU LAUNCHER</span>
+<h1>Seu Minecraft.</h1>
+<p>Do seu jeito.</p>
+</div>
+</div>
+</div>
+
+<div class="launch-card">
+
+<div class="launch-header">
+<div class="minecraft-icon"><span class="material-symbols-rounded">sports_esports</span></div>
+<div>
+<span class="eyebrow">INSTÂNCIA SELECIONADA</span>
+<h2 id="selectedInstanceName">Yellu 1.8.9</h2>
+<p id="selectedInstanceVersion">Minecraft Java Edition 1.8.9</p>
+</div>
+<button class="change-instance" id="changeInstance">Trocar</button>
+</div>
+
+<div class="launch-controls">
+<div class="instance-select">
+<label for="versionSelect">INSTÂNCIA</label>
+<select id="versionSelect" class="settings-select"></select>
+</div>
+<button id="playButton" class="play-button">
+<span class="material-symbols-rounded">play_arrow</span><span>JOGAR</span>
+</button>
+</div>
+
+<div id="playStatus" class="play-status">Pronto para jogar</div>
+</div>
+
+<div class="quick-info">
+
+<div class="info-item">
+<span class="material-symbols-rounded">memory</span>
+<div><strong>Memória</strong><span>2 GB alocados</span></div>
+</div>
+
+
+<div class="info-item">
+<span class="material-symbols-rounded">check_circle</span>
+<div><strong>Status</strong><span>Pronto</span></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- INSTÂNCIAS -->
+<section id="instances" class="page">
+
+<div class="page-header">
+<div>
+<span class="eyebrow">MINECRAFT</span>
+<h1>Instâncias</h1>
+<p>Gerencie suas instalações do Minecraft.</p>
+</div>
+<button class="button primary" id="newInstance">
+<span class="material-symbols-rounded">add</span>Nova instância
+</button>
+</div>
+
+<div class="instances-grid">
+
+<div class="instance-card selected" data-version="1.8.9">
+<div class="instance-banner">
+<div class="instance-version-icon">1.8</div>
+<span class="instance-status">Pronta</span>
+</div>
+<div class="instance-body">
+<div class="instance-title">
+<div><h3>Yellu 1.8.9</h3><p>Minecraft 1.8.9</p></div>
+<button class="more-button"><span class="material-symbols-rounded">more_vert</span></button>
+</div>
+<div class="instance-meta">
+<span><span class="material-symbols-rounded">memory</span>2 GB</span>
+<span><span class="material-symbols-rounded">extension</span>2 mods</span>
+</div>
+<button class="instance-play" data-version="1.8.9"><span class="material-symbols-rounded">play_arrow</span>Jogar</button>
+</div>
+</div>
+
+<div class="instance-card" data-version="1.12.2">
+<div class="instance-banner banner-purple">
+<div class="instance-version-icon">1.12</div>
+<span class="instance-status">Pronta</span>
+</div>
+<div class="instance-body">
+<div class="instance-title">
+<div><h3>Yellu 1.12.2</h3><p>Minecraft 1.12.2</p></div>
+<button class="more-button"><span class="material-symbols-rounded">more_vert</span></button>
+</div>
+<div class="instance-meta">
+<span><span class="material-symbols-rounded">memory</span>2 GB</span>
+<span><span class="material-symbols-rounded">extension</span>0 mods</span>
+</div>
+<button class="instance-play" data-version="1.12.2"><span class="material-symbols-rounded">play_arrow</span>Jogar</button>
+</div>
+</div>
+
+<div class="instance-card" data-version="1.20.1">
+<div class="instance-banner banner-blue">
+<div class="instance-version-icon">1.20</div>
+<span class="instance-status">Pronta</span>
+</div>
+<div class="instance-body">
+<div class="instance-title">
+<div><h3>Yellu 1.20.1</h3><p>Minecraft 1.20.1</p></div>
+<button class="more-button"><span class="material-symbols-rounded">more_vert</span></button>
+</div>
+<div class="instance-meta">
+<span><span class="material-symbols-rounded">memory</span>2 GB</span>
+<span><span class="material-symbols-rounded">extension</span>0 mods</span>
+</div>
+<button class="instance-play" data-version="1.20.1"><span class="material-symbols-rounded">play_arrow</span>Jogar</button>
+</div>
+</div>
+
+<div class="new-instance-card" id="newInstanceCard">
+<span class="material-symbols-rounded">add</span>
+<strong>Criar instância</strong>
+<p>Instale outra versão do Minecraft.</p>
+</div>
+
+</div>
+</section>
+
+<!-- MODS -->
+<section id="mods" class="page">
+
+<div class="page-header">
+<div>
+<span class="eyebrow">PERSONALIZAÇÃO</span>
+<h1>Mods</h1>
+<p>Encontre mods para suas instâncias.</p>
+</div>
+<button class="button secondary"><span class="material-symbols-rounded">folder</span>Meus mods</button>
+</div>
+
+<div class="mod-search">
+<span class="material-symbols-rounded">search</span>
+<input id="modSearch" type="text" placeholder="Pesquisar mods...">
+</div>
+
+<div class="mod-categories">
+<button class="category active">Todos</button>
+<button class="category">Desempenho</button>
+<button class="category">HUD</button>
+<button class="category">Gráficos</button>
+<button class="category">Utilidades</button>
+</div>
+
+<div class="mods-grid">
+
+<div class="mod-store-card" data-name="Sodium">
+<div class="mod-store-icon yellow"><span class="material-symbols-rounded">speed</span></div>
+<div class="mod-store-info">
+<div class="mod-title-row"><h3>Sodium</h3><span class="mod-badge">Desempenho</span></div>
+<p>Otimização de renderização para melhorar o desempenho.</p>
+<div class="mod-footer"><span>★ 4.9</span><button class="button small secondary">Instalar</button></div>
+</div>
+</div>
+
+<div class="mod-store-card" data-name="Iris">
+<div class="mod-store-icon purple"><span class="material-symbols-rounded">auto_awesome</span></div>
+<div class="mod-store-info">
+<div class="mod-title-row"><h3>Iris Shaders</h3><span class="mod-badge">Gráficos</span></div>
+<p>Suporte moderno para shaders no Minecraft.</p>
+<div class="mod-footer"><span>★ 4.8</span><button class="button small secondary">Instalar</button></div>
+</div>
+</div>
+
+<div class="mod-store-card" data-name="Yellu HUD">
+<div class="mod-store-icon blue"><span class="material-symbols-rounded">dashboard</span></div>
+<div class="mod-store-info">
+<div class="mod-title-row"><h3>Yellu HUD</h3><span class="mod-badge">HUD</span></div>
+<p>Interface personalizada para o Yellu Launcher.</p>
+<div class="mod-footer"><span>Yellu</span><button class="button small secondary">Instalar</button></div>
+</div>
+</div>
+
+<div class="mod-store-card" data-name="Mod Menu">
+<div class="mod-store-icon green"><span class="material-symbols-rounded">menu</span></div>
+<div class="mod-store-info">
+<div class="mod-title-row"><h3>Mod Menu</h3><span class="mod-badge">Utilidade</span></div>
+<p>Visualize e configure os mods instalados.</p>
+<div class="mod-footer"><span>★ 4.7</span><button class="button small secondary">Instalar</button></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PERFIL -->
+<section id="profile" class="page">
+
+<div class="page-header">
+<div>
+<span class="eyebrow">CONTA</span>
+<h1>Perfil</h1>
+<p>Gerencie seu perfil do Yellu Launcher.</p>
+</div>
+</div>
+
+<div class="profile-grid">
+
+<div class="profile-card">
+<div class="profile-cover"></div>
+<div class="profile-main">
+<div class="profile-avatar" id="profileAvatar"><span class="material-symbols-rounded">person</span></div>
+<h2 id="profileName">YelluPlayer</h2>
+<span class="profile-uuid" id="profileUuid">00000000-0000-0000-0000-000000000000</span>
+</div>
+</div>
+
+<div class="profile-settings-card">
+<div class="card-title">
+<div><h2>Dados do perfil</h2><p>Informações salvas em profile.json.</p></div>
+</div>
+
+<label class="form-label">NOME DO JOGADOR</label>
+<input id="usernameInput" class="text-input" type="text" maxlength="16" placeholder="Digite seu nome">
+
+<label class="form-label uuid-label">UUID</label>
+<input id="uuidInput" class="text-input disabled-input" type="text" disabled>
+
+<button id="saveProfile" class="button primary full-button">
+<span class="material-symbols-rounded">save</span>Salvar alterações
+</button>
+
+<div id="profileStatus" class="profile-status"></div>
+</div>
+
+<!-- SKIN -->
+<div class="skin-card">
+
+<div class="card-title">
+<div><h2>Skin</h2><p>Visualize sua skin em 3D.</p></div>
+<span class="skin-state" id="skinState">
+<span class="material-symbols-rounded">check_circle</span>Ativa
+</span>
+</div>
+
+<div class="skin-content">
+
+<div class="skin-preview-3d" id="skinPreview3D">
+
+<div class="skin-loading hidden" id="skinLoading">
+<span class="material-symbols-rounded">progress_activity</span>Carregando skin...
+</div>
+
+<div class="skin-controls">
+<span>🖱️ Arraste para girar</span>
+<span>🔍 Scroll para zoom</span>
+</div>
+
+</div>
+
+<div class="skin-details">
+
+<strong id="skinFileName">skin.png</strong>
+<p id="skinFilePath">data/skins/skin.png</p>
+
+<div class="skin-model">
+<span>MODELO</span>
+<select id="skinModel">
+<option value="classic">Classic</option>
+<option value="slim">Slim</option>
+</select>
+</div>
+
+<div class="skin-buttons">
+
+<label class="button secondary">
+<span class="material-symbols-rounded">upload</span>
+Escolher skin
+<input id="skinInput" type="file" accept="image/png" hidden>
+</label>
+
+<button id="removeSkin" class="button danger">
+<span class="material-symbols-rounded">delete</span>Remover
+</button>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- MICROSOFT -->
+<div class="account-card">
+
+<div class="card-title">
+<div><h2>Conta Microsoft</h2><p>Use sua conta oficial do Minecraft.</p></div>
+</div>
+
+<div class="microsoft-box">
+
+<div class="microsoft-logo">M</div>
+
+<div>
+<strong>Não conectado</strong>
+<p>Entre para usar recursos online.</p>
+</div>
+
+<button id="microsoftButton" class="button secondary">Entrar</button>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section id="settings" class="page">
+
+<div class="page-header">
+<div>
+<span class="eyebrow">YELLU LAUNCHER</span>
+<h1>Configurações</h1>
+<p>Configure como o launcher funciona.</p>
+</div>
+</div>
+
+<div class="settings-layout">
+
+<aside class="settings-nav">
+
+<button class="settings-tab active" data-settings="general">
+<span class="material-symbols-rounded">tune</span>
+<div><strong>Geral</strong><small>Comportamento</small></div>
+</button>
+
+<button class="settings-tab" data-settings="minecraft">
+<span class="material-symbols-rounded">sports_esports</span>
+<div><strong>Minecraft</strong><small>Jogo e memória</small></div>
+</button>
+
+<button class="settings-tab" data-settings="appearance">
+<span class="material-symbols-rounded">palette</span>
+<div><strong>Aparência</strong><small>Interface</small></div>
+</button>
+
+<button class="settings-tab" data-settings="launcher">
+<span class="material-symbols-rounded">settings</span>
+<div><strong>Launcher</strong><small>Avançado</small></div>
+</button>
+
+</aside>
+
+<div class="settings-content">
+
+<!-- GERAL -->
+<div class="settings-panel active" data-panel="general">
+
+<div class="settings-panel-title">
+<h2>Geral</h2><p>Configurações básicas do launcher.</p>
+</div>
+
+<div class="setting-row">
+<div><strong>Iniciar com o sistema</strong><p>Abrir o Yellu Launcher automaticamente.</p></div>
+<label class="switch"><input type="checkbox"><span></span></label>
+</div>
+
+<div class="setting-row">
+<div><strong>Fechar ao iniciar o jogo</strong><p>Fechar o launcher depois que o Minecraft abrir.</p></div>
+<label class="switch"><input type="checkbox"><span></span></label>
+</div>
+
+<div class="setting-row">
+<div><strong>Atualizações automáticas</strong><p>Verificar atualizações do launcher automaticamente.</p></div>
+<label class="switch"><input type="checkbox" checked><span></span></label>
+</div>
+
+<div class="setting-row">
+<div><strong>Confirmar antes de sair</strong><p>Mostrar confirmação antes de fechar o launcher.</p></div>
+<label class="switch"><input type="checkbox"><span></span></label>
+</div>
+
+</div>
+
+<!-- MINECRAFT -->
+<div class="settings-panel" data-panel="minecraft">
+
+<div class="settings-panel-title">
+<h2>Minecraft</h2><p>Configure o ambiente do jogo.</p>
+</div>
+
+<div class="setting-row column">
+<div><strong>Memória mínima</strong><p>Quantidade inicial de memória para o Minecraft.</p></div>
+<select class="settings-select">
+<option>512 MB</option>
+<option selected>1 GB</option>
+<option>2 GB</option>
+</select>
+</div>
+
+<div class="setting-row column">
+<div><strong>Memória máxima</strong><p>Limite de memória usado pelo Minecraft.</p></div>
+<select class="settings-select">
+<option>1 GB</option>
+<option selected>2 GB</option>
+<option>4 GB</option>
+<option>6 GB</option>
+</select>
+</div>
+
+<div class="setting-row">
+<div><strong>Verificar arquivos antes de jogar</strong><p>Verificar se os arquivos da instância estão completos.</p></div>
+<label class="switch"><input type="checkbox" checked><span></span></label>
+</div>
+
+</div>
+
+<!-- APARÊNCIA -->
+<div class="settings-panel" data-panel="appearance">
+
+<div class="settings-panel-title">
+<h2>Aparência</h2><p>Configure a aparência do Yellu Launcher.</p>
+</div>
+
+<div class="setting-row">
+<div><strong>Animações</strong><p>Ativar transições e animações da interface.</p></div>
+<label class="switch"><input type="checkbox" checked><span></span></label>
+</div>
+
+<div class="setting-row">
+<div><strong>Efeitos visuais</strong><p>Ativar efeitos sutis nos cards e botões.</p></div>
+<label class="switch"><input type="checkbox" checked><span></span></label>
+</div>
+
+<div class="setting-row">
+<div><strong>Cor de destaque</strong><p>Escolha a cor principal da interface.</p></div>
+<input id="accentColorPicker" type="color" value="#5b9cff">
+</div>
+
+</div>
+
+<!-- LAUNCHER -->
+<div class="settings-panel" data-panel="launcher">
+
+<div class="settings-panel-title">
+<h2>Launcher</h2><p>Informações e opções avançadas.</p>
+</div>
+
+<div class="launcher-info">
+<div><span>Versão</span><strong>0.2.0</strong></div>
+<div><span>Engine</span><strong>Yellu Launcher</strong></div>
+<div><span>Perfil</span><strong>profile.json</strong></div>
+</div>
+
+<button class="button secondary">
+<span class="material-symbols-rounded">folder_open</span>Abrir pasta do launcher
+</button>
+
+</div>
+
+</div>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- ================= NOVA INSTÂNCIA ================= -->
+
+<div class="modal-overlay" id="instanceModal">
+
+    <div class="instance-modal">
+
+        <button class="modal-close" id="closeInstanceModal">
+            <span class="material-symbols-rounded">
+                close
+            </span>
+        </button>
+
+        <div class="modal-icon">
+            <span class="material-symbols-rounded">
+                add
+            </span>
+        </div>
+
+        <span class="eyebrow">
+            NOVA INSTÂNCIA
+        </span>
+
+        <h2>Criar instância</h2>
+
+        <p>
+            Crie uma nova instalação do Minecraft.
+        </p>
+
+        <label class="form-label">
+            NOME DA INSTÂNCIA
+        </label>
+
+        <input
+            id="newInstanceName"
+            class="text-input"
+            type="text"
+            maxlength="32"
+            placeholder="Minha instância"
+        >
+
+        <label class="form-label">
+            VERSÃO DO MINECRAFT
+        </label>
+
+        <select
+            id="newInstanceVersion"
+            class="settings-select"
+        >
+
+            <option value="1.8.9">
+                Minecraft 1.8.9
+            </option>
+
+            <option value="1.12.2">
+                Minecraft 1.12.2
+            </option>
+
+            <option value="1.20.1">
+                Minecraft 1.20.1
+            </option>
+
+            <option value="1.21.1">
+                Minecraft 1.21.1
+            </option>
+
+        </select>
+
+        <div class="modal-actions">
+
+            <button
+                class="button secondary"
+                id="cancelInstance"
+            >
+                Cancelar
+            </button>
+
+            <button
+                class="button primary"
+                id="createInstance"
+            >
+
+                <span class="material-symbols-rounded">
+                    add
+                </span>
+
+                Criar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
+ 

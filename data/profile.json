@@ -1,0 +1,75 @@
+{
+    "profile": {
+        "name": "YelluPlayer",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+    },
+    "skin": {
+        "enabled": true,
+        "file": "skins/skin.png",
+        "model": "classic",
+        "mineskin": {
+            "enabled": true,
+            "skinHash": "c548691c2ff5f4f02cee4d4f47be22371d336da92a5798162f3334c04fcd37d1",
+            "texture": {
+                "value": "ewogICJ0aW1lc3RhbXAiIDogMTc4ODA0MDg1MDIxMSwKICAicHJvZmlsZUlkIiA6ICIxMGY1MmQ4OTk5YTg0YWQyYWJhNDAwNDViOWE5NGQ0YiIsCiAgInByb2ZpbGVOYW1lIiA6ICJBZHJpYW5Kb2VLIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2EyNGIwZjA5YmM3M2QzNTEwYWFiNWUwYTkwZTI4YjRmZGI4NzIxYzExZjVhZWJkOGQ4MDdlMmNjN2ExZDhhZmYiCiAgICB9CiAgfQp9",
+                "signature": "yMdXWwpmmUZgiUxap1T5yPRTZjZKkf0RYkZQ5FL/I6j7C2HVZeMOOyiwEgjoJm4CR2UVvQHUPkJxp8T1S7G4BfySw6vyfo8YwtQx8zNHp2JXgBbVzpwk+mKZJfnPbwZfSZ6i7Ttcg5v7bYUqvn1vMTnlBTIDToDWz04IPDsZUEC/X5KooaFLXQ4TmcWIDe0VgsT7t9Vn7T+xE2xm6WhjuV39aD+BWoqsV65CzAxZLYphaI1QsiCpG930T3177lw7Eilcj99egxPz4IdT9AYZVW8GM+NKJG58hKPEjsz0RiuUML5RuxoD4lHhlHYurdC8wSi4sZyPBBcvEY4zamIfUDaWYHjSo5+bH3dJ0G5cerRnKzXJb65SC+oPZevPQWGKFrSiEbgdqcwG9hTKvKdJZtvuXUI7jVKXeYMjnhBkk4Yfa/NJCbFQ32GdlfGGd4WYp6DmfvIfZy4Ewc1uSkueqb4WZ+VLUEH7ki0OQ+xELgFTE0F+fYHa5CoF1+ORSTwj670wP5bSKhc2mMl8Qds13EfHo9RbTt++VTh5Q7dPeZT2/mfiAyQlw1lu07JRU+T0R3kkpvsQEpXA43Ui6+z7GHZMymhUeW8U6tX+Tdis654Z8nXIljAiQ9+Hna2KBCYdSyqGwR3Cu18DiHq9WwmfJAIr2uU+FJWTJt7mNVQGJfs="
+            }
+        }
+    },
+    "cape": {
+        "enabled": false,
+        "file": null
+    },
+    "launcher": {
+        "selectedVersion": "1.20.1",
+        "memory": {
+            "min": "512M",
+            "max": "2G"
+        }
+    },
+    "instances": [
+        {
+            "id": "yellu-1.8.9",
+            "name": "Yellu 1.8.9",
+            "version": "1.8.9",
+            "loader": "Vanilla",
+            "memory": 2048,
+            "mods": []
+        },
+        {
+            "id": "yellu-1.12.2",
+            "name": "Yellu 1.12.2",
+            "version": "1.12.2",
+            "loader": "Vanilla",
+            "memory": 2048,
+            "mods": []
+        },
+        {
+            "id": "yellu-1.20.1",
+            "name": "Yellu 1.20.1",
+            "version": "1.20.1",
+            "loader": "Vanilla",
+            "memory": 2048,
+            "mods": []
+        },
+        {
+            "id": "custom-1.20.1-835249249860073212",
+            "name": "Minha Teste",
+            "version": "1.20.1",
+            "loader": "Vanilla",
+            "memory": 2048,
+            "mods": []
+        },
+        {
+            "id": "custom-1.20.1-4551519499165760369",
+            "name": "Check",
+            "version": "1.20.1",
+            "loader": "Vanilla",
+            "memory": 2048,
+            "mods": []
+        }
+    ],
+    "selectedInstanceId": "custom-1.20.1-4551519499165760369",
+    "lastLaunch": null,
+    "status": "idle"
+}

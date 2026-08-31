@@ -1,0 +1,16 @@
+{
+  "name": "yellu-launcher",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "start:backend": "python backend/main.py",
+    "build:frontend": "mkdir -p dist && cp -R index.html script.js style.css assets dist/ || true",
+    "build-backend": "./build-backend.sh",
+    "tauri:dev": "npm run build:frontend && npx tauri dev",
+    "tauri:build": "npm run build:frontend && npx tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@tauri-apps/api": "^2.0.0"
+  }
+}
