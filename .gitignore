@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+
+# PyInstaller
+dist/
+build/
+yellu-backend.spec
+
+# Backend venv created by build script
+.venv-pyinstaller/
+
+# Tauri targets
+src-tauri/target/
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# game libraries (do not commit binaries)
+lib/game/
