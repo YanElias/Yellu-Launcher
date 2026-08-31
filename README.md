@@ -123,5 +123,3 @@ pkill -f 'python backend/main.py' || true
 
 - `version.json` faltando: defina `YELLU_GAME_DIR` para apontar para o diretório contendo `version.json` ou execute `backend/downloader.py` para instalar uma versão.
 
---
-Atualizado: README com instruções e guia de empacotamento.
